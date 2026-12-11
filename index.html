@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
+    <title>Fieldhouse — Tournament manager</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Fieldhouse home">
+        <span class="brand-mark">F</span>
+        <span>fieldhouse</span>
+      </a>
+      <span class="topbar-label">TOURNAMENT CONTROL</span>
+      <span class="topbar-dot" aria-hidden="true"></span>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">YOUR GAME, WELL PLAYED</p>
+          <h1>Make it a<br><span>championship.</span></h1>
+          <p class="intro-copy">Register your teams, set the matchups, and keep every result moving in the right direction.</p>
+        </div>
+        <div class="trophy-art" aria-hidden="true">
+          <div class="trophy-glow"></div>
+          <div class="trophy-cup">✳</div>
+          <span class="trophy-caption">ONE TEAM<br>TAKES IT ALL</span>
+        </div>
+      </section>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <section class="stats" aria-label="Tournament summary">
+        <article class="stat-card">
+          <span class="stat-label">TEAMS IN PLAY</span>
+          <strong id="team-count" class="stat-value">0</strong>
+          <span class="stat-note">registered teams</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">MATCHES PLAYED</span>
+          <strong id="match-count" class="stat-value">0</strong>
+          <span id="match-total" class="stat-note">no bracket yet</span>
+        </article>
+        <article class="stat-card champion-stat">
+          <span class="stat-label">CHAMPION</span>
+          <strong id="champion-name" class="stat-value champion-value">—</strong>
+          <span class="stat-note">the team to beat</span>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <aside class="team-panel panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">THE LINEUP</p>
+              <h2>Teams</h2>
+            </div>
+            <span id="team-pill" class="count-pill">0</span>
+          </div>
+          <p class="panel-copy">Add the teams competing in this tournament. Registration order is used for seeding.</p>
+
+          <form id="team-form" class="team-form">
+            <label class="sr-only" for="team-name">Team name</label>
+            <input id="team-name" name="teamName" maxlength="48" autocomplete="off" placeholder="Enter a team name" required>
+            <button class="icon-button" type="submit" aria-label="Register team">+</button>
+          </form>
+
+          <div id="teams-list" class="teams-list"></div>
+
+          <div class="tournament-setup">
+            <label for="tournament-name" class="field-label">TOURNAMENT NAME</label>
+            <input id="tournament-name" maxlength="60" placeholder="Weekend Cup">
+            <button id="generate-button" class="primary-button full-width" type="button">Generate bracket <span aria-hidden="true">↗</span></button>
+            <button id="reset-button" class="text-button" type="button" hidden>Reset tournament</button>
+            <p class="setup-hint">Single elimination · teams are seeded in registration order</p>
+          </div>
+        </aside>
+
+        <section class="tournament-panel panel">
+          <div class="panel-heading tournament-heading">
+            <div>
+              <p class="eyebrow">THE ROAD TO THE FINAL</p>
+              <h2 id="active-title">Your bracket</h2>
+            </div>
+            <span id="bracket-state" class="state-chip">SETUP</span>
+          </div>
+          <nav class="tabs" aria-label="Tournament views">
+            <button class="tab active" type="button" data-view="bracket">Bracket &amp; matches</button>
+            <button class="tab" type="button" data-view="standings">Standings</button>
+          </nav>
+          <div id="bracket-view" class="view-content">
+            <div id="empty-bracket" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">✳</div>
+              <h3>The bracket starts here</h3>
+              <p>Register at least two teams, then generate your tournament bracket.</p>
+            </div>
+            <div id="bracket-board" class="bracket-board" hidden></div>
+          </div>
+          <div id="standings-view" class="view-content" hidden>
+            <div id="standings-empty" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">↗</div>
+              <h3>Standings take shape as you play</h3>
+              <p>Record match scores to see team records, points, and final placements.</p>
+            </div>
+            <div id="standings-table-wrap" hidden></div>
+          </div>
+        </section>
+      </section>
+      <footer class="footer"><span>FIELDHOUSE</span><span>BUILT FOR THE LOVE OF THE GAME</span></footer>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
